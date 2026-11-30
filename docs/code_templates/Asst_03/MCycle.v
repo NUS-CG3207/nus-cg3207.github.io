@@ -1,33 +1,18 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: NUS
-// Engineer: Shahzor Ahmad, Rajesh C Panicker
-// 
-// Create Date: 27.09.2016 10:59:44
-// Design Name: 
-// Module Name: MCycle
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-/* 
+/*
 ----------------------------------------------------------------------------------
---	(c) Shahzor Ahmad, Rajesh C Panicker
---	License terms :
---	You are free to use this code as long as you
---		(i) DO NOT post it on any public repository;
---		(ii) use it only for educational purposes;
---		(iii) accept that the program is provided "as is" without warranty of any kind or assurance regarding its suitability for any particular purpose;
---		(iv) send an email to rajesh.panicker@ieee.org briefly mentioning its use (except when used for the course CG3207 at the National University of Singapore);
---		(v) retain this notice in this file or any files derived from this.
+-- Description: Multi-cycle multiplication and division unit.
+----------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------
+--	Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+--
+--	Copyright (c) 2020 Rajesh Panicker
+--	SPDX-License-Identifier: CC-BY-NC-SA-4.0
+--	https://creativecommons.org/licenses/by-nc-sa/4.0/
+--
+--	Not a condition of the license, but if you find this code useful, an email to
+--	rajesh.panicker <at> u.nus.edu briefly mentioning its use would be appreciated.
 ----------------------------------------------------------------------------------
 */
 

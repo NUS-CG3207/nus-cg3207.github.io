@@ -1,15 +1,14 @@
 `timescale 1ns / 1ps
 /*
 ----------------------------------------------------------------------------------
---	(c) Rajesh Panicker
---	License terms :
---	You are free to use this code as long as you
---		(i) DO NOT post it on any public repository;
---		(ii) use it only for educational purposes;
---		(iii) accept the responsibility to ensure that your implementation does not violate any intellectual property of ARM Holdings or other entities.
---		(iv) accept that the program is provided "as is" without warranty of any kind or assurance regarding its suitability for any particular purpose;
---		(v) send an email to rajesh.panicker@ieee.org briefly mentioning its use (except when used for the course CG3207 at the National University of Singapore);
---		(vi) retain this notice in this file or any files derived from this.
+--	Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+--
+--	Copyright (c) 2020 Rajesh Panicker
+--	SPDX-License-Identifier: CC-BY-NC-SA-4.0
+--	https://creativecommons.org/licenses/by-nc-sa/4.0/
+--
+--	Not a condition of the license, but if you find this code useful, an email to
+--	rajesh.panicker <at> u.nus.edu briefly mentioning its use would be appreciated.
 ----------------------------------------------------------------------------------
 */
 module test_Wrapper #(
