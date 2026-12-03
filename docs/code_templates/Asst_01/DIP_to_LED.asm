@@ -9,7 +9,7 @@
 #--	rajesh.panicker <at> u.nus.edu briefly mentioning its use would be appreciated.
 #----------------------------------------------------------------------------------
 
-# This sample program for RISC-V simulation using RARS
+# This sample program for RISC-V simulation using RVEduSim (https://r-panicker.github.io/RVEduSim/)
 
 .eqv MMIO_BASE 0xFFFF0000
 # Memory-mapped peripheral register offsets
@@ -32,7 +32,7 @@
 # ------- <code memory (Instruction Memory ROM) begins>
 .text	## IROM segment: IROM_BASE to IROM_BASE+2^IROM_DEPTH_BITS-1
 # Total number of real instructions should not exceed 2^IROM_DEPTH_BITS/4 (127 excluding the last line 'halt B halt' if IROM_DEPTH_BITS=9).
-# Pseudoinstructions (e.g., li, la) may be implemented using more than one actual instruction. See the assembled code in the Execute tab of RARS.
+# Pseudoinstructions (e.g., li, la) may be implemented using more than one actual instruction. See the assembled code in the Disassembly panel of RVEduSim.
 
 # You can also use the actual register numbers directly. For example, instead of s1, you can write x9
 

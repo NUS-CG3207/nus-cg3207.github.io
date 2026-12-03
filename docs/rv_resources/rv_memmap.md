@@ -12,7 +12,7 @@ Assuming default memory configuration, `IROM_DEPTH_BITS` = `DMEM_DEPTH_BITS` = 9
 | 0x00400000 to 0x004001FC    | RO (Read Only)  | Instruction memory (IROM) | 128 words (0x200 bytes) - total number of instructions should not exceed this (127 excluding the last line 'halt B halt'). Word addressable - only multiples of 4 are valid addresses. This might cause warnings about 2 unused bits, but that's ok.|
 | 0x10010000 to 0x100101FC    | RW (Read-Write - See notes below) | Data memory (DMEM)|128 words (0x200 bytes) - Total number of constants+variables should not exceed this. Word addressable - only multiples of 4 are valid addresses.|
 | 0xFFFF0000                  | RO              | UART_RX_VALID             | Data can be read from UART_RX (is valid) only when the LSBit of this register is set. |
-| 0xFFFF0004                  | RO              | UART_RX                   | UART Receive (input, from keyboard). UART Settings : Baud Rate 115200. 8-bit. No Parity. 1 Stop bit. Only LSByte is valid. RealTerm is a good console application.|
+| 0xFFFF0004                  | RO              | UART_RX                   | UART Receive (input, from keyboard). UART Settings : Baud Rate 115200. 8-bit. No Parity. 1 Stop bit. Only LSByte is valid. [SomeTerm](https://r-panicker.github.io/SomeTerm/) is a good console application.|
 | 0xFFFF0008                  | RO              | UART_TX_READY             | Data can be written to UART_TX only when the LSBit of this register is set|
 | 0xFFFF000C                  | WO (Write Only) | UART_TX                   | UART Transmit (output, to display). Only LSByte is writeable. Same settings as RX|
 | 0xFFFF0020                  | WO              | OLED_COL                  | The OLED pixel column index, between 0 and 95.|
@@ -48,13 +48,13 @@ In contrast, the FPGA-based systems often have a more flexible memory architectu
 
 ### Sizes of various segments, base addresses, and peripheral address offsets.
 
-The RARS default memory configuration is as follows.
+The default memory layout (**Settings > Linker** in RVEduSim) is as follows.
 
 * `IROM_BASE` = 0x00400000. This should be the same as the `.txt` address based on the Memory Configuration set in the assembler/linker, `Wrapper.v` and the PC default value as well as reset value in `ProgramCounter.v`
 * `DMEM_BASE` = 0x10010000. This should be the same as the `.data` address based on the Memory Configuration set in the assembler/linker, `Wrapper.v`, C program.
 * `MMIO_BASE` = 0xFFFFF0000. This should be the same as the `.mmio` address based on the Memory Configuration set in the assembler/linker, `Wrapper.v`, C program.
 
-It is possible to change the configuration to others supported by RARS, such as compact with `.txt` at 0. MMIO base can be changed freely in any configuration, though if you need to use RARS simulated peripherals, set it to be the default value.
+It is possible to change the layout in RVEduSim's **Settings > Linker**, such as with `.txt` at 0. MMIO base can be changed freely in any layout; RVEduSim's simulated peripherals move with it.
 
 Instruction and data memory sizes can be bigger than 128 words. Be mindful of the potentially increased synthesis time though, especially if not using synch read (block RAM).
 

@@ -56,7 +56,7 @@ module Wrapper
 	input  CLK				// Divided Clock from TOP, shown on LED[8].
 );
 
-// Set the base address according to your memory configuration in RARS. Set the size (Depth bits) appropriately as well.
+// Set the base address according to your memory layout in RVEduSim (Settings > Linker). Set the size (Depth bits) appropriately as well.
 localparam IROM_BASE = 32'h0040_0000;		// make sure this is the same as the .txt address based on the Memory Configuration set in the assembler/linker 
                                             	// and the PC default value as well as reset value in **ProgramCounter.v** 
 localparam DMEM_BASE = 32'h1001_0000;    	// make sure this is the same as the .data address based on the Memory Configuration set in the assembler/linker
@@ -136,9 +136,9 @@ reg [31:0] DMEM	[0:2**(DMEM_DEPTH_BITS-2)-1];	// data (constant + variable) memo
 // Memory initialisation
 //----------------------------------------------------------------
 initial begin
-// Make sure that the .mem files (hexadecimal text memory dump from RARS - name it with .mem extension) are added to the project as 'Design Sources'. Alternatively, specify the full path.
+// Make sure that the .mem files (AA_IROM.mem and AA_DMEM.mem from the Download menu of RVEduSim) are added to the project as 'Design Sources'. Alternatively, specify the full path.
 	// The files start with AA so that it is easier t find in the file open/save dialog box 
-// If you checked "Copy sources into project", make sure that subsequent dumps from RARS are to projectName/projectName.srcs/sources_1/imports/orignalSourceFolderName 
+// If you checked "Copy sources into project", make sure that subsequent downloads from RVEduSim are saved to projectName/projectName.srcs/sources_1/imports/orignalSourceFolderName 
 	// IMP: "Relaunch Simulation" (top menu broken clock-wise button) may not be enough if you change your .mem file. Do SIMULATION > Run Simulation > Run Behavioural Simulation. 
 	// In simulation, check the memory contents under test_Wrapper>dut (Wrapper)> IROM (and other memories) if unsure the correct contents are used.
 // If you click Generate Bitstream after updating the .mem file, Vivado does not rerun synthesis using the new file, as it does not know that the file was modified externally. 

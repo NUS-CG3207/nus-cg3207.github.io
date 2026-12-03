@@ -74,7 +74,7 @@ You are expected to understand the algorithm, but not the HTML/CSS/JavaScript co
 
 * You are required to have your own, comprehensive program to have a convincing demo. **Only one assembly language program (and hence one bitstream) will be allowed for the demo.**
 * While not a formal requirement, we suggest converting test_MCycle into a self-checking testbench, possibly with AI assistance (but understand the generated code).
-* If you are using the UART console, you can set the radix to hexadecimal in the "Display" tab of RealTerm which may make things easier.
+* If you are using the UART console, you can set the radix to hexadecimal in the "Display" tab of SomeTerm (Display as: Hex), which may make things easier.
 * Remember to use plenty of test cases to verify that your multiplication and division implementations work as intended.
 
 ## Submission Info

@@ -9,7 +9,7 @@ In the following lines, 'read's and 'write's are from the perspective of the RIS
 
 * Read from the UART_RX only if the LSBit of UART_RX_VALID is set. Similarly, write to the UART_TX only if the LSBit UART_TX_READY is set (not very important if the processor runs on a slow clock).
 * Successive writes to the UART (`sw` / `STR` followed by `sw` / `STR`, i.e., consecutive `sw`s / `STR`s in your assembly language program) are not supported. Similarly, successive reads (consecutive `lw`s / `LDR`s) are not supported.
-* Allow sufficient time for the program to read a character before sending the next character from RealTerm. Any character received while one character is waiting to be read would be ignored. This shouldn't be a problem if your processor runs at high speed (CLK\_DIV\_BITS is low).
+* Allow sufficient time for the program to read a character before sending the next character from SomeTerm. Any character received while one character is waiting to be read would be ignored. This shouldn't be a problem if your processor runs at high speed (CLK\_DIV\_BITS is low).
   * There is one holding register and no FIFO. `uart.vhd` does not buffer, and the single byte is held in `TOP_Nexys.vhd`. A character arriving while one is unread is discarded, and the earlier one is kept. No status bit records this.
   * At 115200 baud a character takes 10 bit-times, i.e., 8640 clocks of the 100 MHz clock (86.4 us). With `CLK_DIV_BITS` = 5 the processor runs at 3.125 MHz, so a character is 270 instructions. Your polling loop has to read within that.
   * Reading UART_RX when UART_RX_VALID is 0 returns 0 and does not consume anything.
@@ -21,21 +21,21 @@ In the following lines, 'read's and 'write's are from the perspective of the RIS
 * In the simulation with UART, setting radix to ASCII could help.
 * Read the instructions in Wrapper.v/vhd before using it.
 
-### Realterm - Terminal for UART
+### SomeTerm - Terminal for UART
 
-[Realterm](https://sourceforge.net/projects/realterm/files/Realterm/2.0.0.70/) is an amazing serial monitor program, which could be very useful. You can use this for sending and receiving data through the UART console. Teraterm (used in EE2028) is fine too, just that RealTerm is TeraTerm on steriods. RealTerm needs .NET framework to be installed.
+[SomeTerm](https://r-panicker.github.io/SomeTerm/) is a feature-rich serial terminal program. You can use this for sending and receiving data through the UART console. It runs in Chrome or Edge with nothing to install, or as a [desktop app](https://github.com/r-panicker/SomeTerm/releases/latest) on Windows, macOS and Linux. Other serial terminal programs such as RealTerm (not updated for a decade) and Tera Term (used in EE2028) are fine too.
 
-![](realterm_setting1.png)
+![](someterm_setting1.png)
 
-Note : The baud rate used depends on the baud rate set in TOP.vhd. In the template provided, it is 115200.
+Note : The baud rate used depends on the baud rate set in TOP.vhd. In the template provided, it is 115200. In the browser, **Choose a port** opens Chrome's port picker; the board usually appears as a USB serial device.
 
-![](realterm_setting2.png)
+![](someterm_setting2.png)
 
-**Figure 1(a) and 1(b)** : Screenshot illustrating RealTerm settings.
+![](someterm_setting3.png)
 
-RealTerm allows you to send and display data that is not necessarily ASCII. Sending and receiving raw bytes can be very useful. In fact, it is **THE** most effective way to get data in/out of the system.  
+**Figure 1(a), 1(b) and 1(c)** : Screenshots illustrating SomeTerm port settings, sending bytes, and displaying received data in hex. Figures 1(b) and 1(c) use SomeTerm's Loopback connection, which echoes what is sent, so they work without a board.
 
-(to do: Provide a screenshot here illustrating sending bytes, and perhaps even an example assembly language program).
+SomeTerm allows you to send and display data that is not necessarily ASCII. Sending and receiving raw bytes can be very useful. In fact, it is **THE** most effective way to get data in/out of the system. Use **Send Numbers** in the Send tab to send raw bytes (untick +CR and +LF to send only the bytes you typed), and **Display as: Hex** in the Display tab to see the received bytes.
 
 
 ## OLED
@@ -98,21 +98,12 @@ Image Conversion Settings.
 
 Use *Palette mode* according to the colour format you desire, which has to be consistent with your choice of OLED_CTRL[3:0]. *Resize* should be chosen according to the orientation you desire - 64x96 for landscape.
  
-It is also possible to receive the image at runtime via UART or initialise it in your HDL via a .mem file. However, these will limit your ability to simulate in RARS.
+It is also possible to receive the image at runtime via UART or initialise it in your HDL via a .mem file. However, these will limit your ability to simulate in RVEduSim.
 
 Before you think of loading a raster image - Make sure your data memory is big enough to hold the image. Adjust the depth/size in HDL. A full-resolution image with even 8-bit colour mode requires 6144 bytes, which means a `DMEM_DEPTH_BITS` of at least 13 (DMEM size of 0x2000)!
 A not-too-complex vector image may not need a memory size increase or memory configuration change.
 
-When you export byte arrays in the data segment from Godbolt to RARS, there could be an issue - RARS doesn't recognize the octal escape sequence emitted by compilers. A workaround is to copy-paste the actual C array into the data segment of RARS with a `.byte` declaration, instead of using the `.ascii` array emitted by the compiler. The rest of the generated assembly is fine. This is illustrated in the figures below.  
-
-![C Code](CCode.png)  
-C Code  
-
-![Octal array emitted by the compiler](OctalData.png)  
-Octal array emitted by the compiler  
-
-![Copy-pasted array fix](FixInRARS.png)  
-Copy-pasted array fix in RARS with `.byte` declaration
+Byte arrays in the data segment that compilers emit as `.ascii` strings with octal escapes (`\377`) assemble correctly in RVEduSim; there is no need to rewrite them as `.byte` declarations.
 
 
 ### Food for thought

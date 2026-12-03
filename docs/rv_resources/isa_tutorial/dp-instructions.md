@@ -62,7 +62,7 @@
 
 !!! note
 
-    Most assemblers will implement `mv s2, s1` as `addi x18, x9, 0`, unlike RARS.
+    Most assemblers, RVEduSim included, implement `mv s2, s1` as `addi x18, x9, 0`. The `add` above does the same thing.
 
 !!! note
 

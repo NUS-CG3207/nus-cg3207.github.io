@@ -1,37 +1,34 @@
 # RISC-V Programming
 
-## RARS Assembler and Simulator
+## RVEduSim Assembler and Simulator
 
-Use RARS assembler / simulator which can be downloaded [from their GitHub repository](https://github.com/TheThirdOne/rars/releases/tag/continuous). This requires Java to be installed in your system; Java 8 is available [here](https://java.com/en/download/).
+Use [RVEduSim](https://r-panicker.github.io/RVEduSim/), which runs in the browser with nothing to install. A [desktop app](https://github.com/r-panicker/RVEduSim/releases/latest) for Windows, macOS and Linux is also available; it simulates Verilog much faster, which helps later when you run your own processor in RVEduSim's HDL mode. The [user guide](https://github.com/r-panicker/RVEduSim/blob/main/riscv_simulator.md) describes all of its features.
 
-The .jar program can be run by double-clicking it. It is portable across operating systems and needs no installation. It is a very simple and easy to use application. Linux users may need to use `java -jar filename.jar` - note the `-jar` option required to run a Java archive. 
+You can use RISC-V assembly sample built into RVEduSim to get started. Download it, and open it with the **Open** (folder) button. The same program is also in the example menu as *DIP to LED (start here)*. Note : RVEduSim initialises all registers to 0. In the register file provided in the templates, only register zero (x0) is guaranteed to be 0, and others are uninitialized. You need to write a value to all registers other than x0 before you read them.
 
-You can use [RISC-V assembly sample](../code_templates/Asst_01/DIP_to_LED.asm) to get started. Download it, and open with RARS - **File** **\>** **Open**. Note : RARS assumes that SP(x2) and GP(x3) are initialized to 0x3ffc and 0x1800 respectively, and other registers are initialized to 0s. In the register file provided in the templates, only register zero (x0) is guaranteed to be 0, and others are uninitialized. You need to write a value to all registers other than x0 before you read them.
+**Settings > Linker** sets the memory layout. The defaults, shown below, are the ones our hardware uses: `.text` at 0x00400000, `.data` at 0x10010000, and MMIO at 0xFFFF0000. Leave them as they are. Other layouts, such as `.text` at 0, are possible but need appropriate changes in your Wrapper, ProgramCounter, and C program.
 
-**Settings > Memory Configuration >** Make sure **Default** is selected > **Apply and Close**.
-It is also possible to select other configurations such as **Compact, Text at Address 0**, but needs appropriate changes in your Wrapper, ProgramCounter, and C program.
+![RVEduSim Linker settings](rvedusim_linker.png)
 
-Write/modify the code as necessary. You may want to look at these pages - [RARS Supported Instructions](https://github.com/TheThirdOne/rars/wiki/Supported-Instructions), [Assembly Directives](https://github.com/TheThirdOne/rars/wiki/Assembler-Directives).
+Write/modify the code as necessary. The editor's autocomplete and hover show the syntax of each instruction and directive; the full list is under [Supported instructions](https://github.com/r-panicker/RVEduSim/blob/main/riscv_simulator_specs.md#102-supported-instructions).
 
-**Run > Assemble**.
+**Assemble** (`Ctrl+Enter`). Opening a file assembles it automatically.
 
-Debug and see if the program runs as intended. The standard debugging options are available. You can single step, run until a breakpoint (breakpoints are set using the checkboxes next to assembled code), backstep (a cool feature which not many simulators support), pause, stop, reset.
+Debug and see if the program runs as intended. You can single step (**Step**, `F8`), run until a breakpoint (**Run**, `F5`; set breakpoints by clicking the line numbers), step backwards (**Back**, `Shift+F8`, which also undoes changes to memory and peripherals), pause, and reset.
 
-**File > Dump Memory**. You can also do so by clicking the button in the toolbar as shown below. First, select the .text memory segment. Save it as Hexadecimal text with the name AA_IROM.mem. This is the instruction memory.
+**Download > AA_IROM.mem** saves the instruction memory (`.text`), and **Download > AA_DMEM.mem** saves the data memory (`.data`). The second is needed unless your program doesn't use any non-immediate constants / initialised variables at all. Both are in the hexadecimal text format the Wrapper reads.
 
-![Memory Dump Example](mem_dump.png)
-
-**Do the same thing with .data too**, and save it as AA_DMEM.mem, unless your program doesn't use any non-immediate constants / initialised variables at all. This is the data memory.
-
-Some of the useful RARS controls and tiles are highlighted below.
-![RARS Features](rars_features.png)
+Some of the useful RVEduSim controls and panels are highlighted below. The panel tabs on the top right (Registers, Memory, Peripherals, Disassembly) show or hide each panel.
+![RVEduSim Features](rvedusim_features.png)
 
 
 ## Using Compiled Code
 
-You can use the .C file in the [Assignment 2 Optional Stuff](https://github.com/NUS-CG3207/labs/tree/main/docs/code_templates/Asst_02/Optional_Stuff) folder as a sample. The corresponding .asm is also provided for reference. Please make sure you read the comments in the .C and .asm files.
+You can use the .C files in RVEduSim as samples. The corresponding .asm's are also provided for reference. The [Assignment 2 Optional Stuff](https://github.com/NUS-CG3207/labs/tree/main/docs/code_templates/Asst_02/Optional_Stuff) folder has HDL testbenches and pre-built bitstreams for some programs. Please make sure you read the comments in the .C and .asm files.
 
 Please note some other points below.
+
+* RVEduSim can also compile C itself: switch the editor to **C**. It compiles through Godbolt, and sets the stack pointer for you. The points below still apply to what it generates.
 
 * To the extent possible, it is a good idea to test your algorithms (e.g., masking and shifts to deal with bytes within a word.) in a standard C compiler, making appropriate changes (e.g., `printf()` and `scanf()`/hardcoding to simulate actual system input and output) to run in a desktop environment.
 * Follow the Godbolt settings as shown.![Settings](godbolt.png) - the newest non-trunk version should work fine.
@@ -43,18 +40,18 @@ Please note some other points below.
   * `.data` inserted just before the data declarations.
 * GCC generated code may require some reorganisation, as it tends to place the data segment at a place other than at the end. Also, it may place functions other than main at the beginning, which requires either moving it down, or a branch to main at the beginning of the code segment, after initialising the stack pointer. 
 * Do not use library functions such as `printf()`. If need be, implement your own, simple versions of these functions.
-* Make sure that only those instructions supported by your processor are generated. Check in the RARS execute window for actual instructions.
+* Make sure that only those instructions supported by your processor are generated. Check the *Native instruction* column of the Disassembly panel in RVEduSim for actual instructions.
 * Check the actual number of instructions (not lines of code as some instructions are pseudoinstructions). Make sure the size is set in Wrapper `IROM_DEPTH_BITS` as appropriate. e.g., should be 10 if the number of instructions is >128 and <=255.
 * `DMEM_DEPTH_BITS` should also be changed as appropriate, if you need more memory such as what you will need when you load images.
-* Make sure the correct memory config is selected in RARS.
+* Make sure the memory layout in RVEduSim (**Settings > Linker**) matches your Wrapper.
 * Pitfall of using larger instruction and/or data memory : your maximum clock frequency usually suffers. Bigger = slower is a fundamental law of nature that is not easy to work around.
 * The first few instructions that save Callee saved registers to the stack can be deleted safely - do a sanity check to see if this is really the case nevertheless. There is no caller for `main()`.
 * Make sure the main function code is at the beginning. Some compilers such as GCC may put this in the end, in which case you need to rearrange the functions in assembly. Our absolute bare-metal system does not have a linker/loader/startup code to start at the main if it is not in the beginning.
-* Simulate the code in RARS.
-  * When using memory-mapped input peripherals, the corresponding address location should be modified just before the corresponding `lw` is executed to simulate the data coming in from peripherals.
+* Simulate the code in RVEduSim.
+  * Use the simulated board in the Peripherals panel for input: switches, push buttons, the UART console and the accelerometer. You can also edit the corresponding address in the Memory panel's MMIO tab just before the corresponding `lw` is executed.
   * If you are using the counter peripheral for delay, you might want to use a smaller delay for simulation and change the code to a bigger value later. This can be changed in C code or directly in assembly (likely `lui`).
-  * Though you can't see OLED output, it is fairly easy to check the row, column, pixel colour, and pixel write signals and get a sense.
-* Export the instruction and data memory as hexadecimal text, overwriting the `AA_IROM.mem` and `AA_DMEM.mem` that are added to the Vivado project.
+  * The OLED is simulated too, so you can see what your program draws.
+* Download `AA_IROM.mem` and `AA_DMEM.mem` from RVEduSim, overwriting the ones that are added to the Vivado project.
 * Simulate in HDL behavioral sim, after changing the `test_Wrapper` to give stimuli according to the inputs expected by your C/assembly program. Synthesize and do a post-synthesis simulation as well.
 * Finally, run immplementation and generate bitstream. Fingers crossed :)
 

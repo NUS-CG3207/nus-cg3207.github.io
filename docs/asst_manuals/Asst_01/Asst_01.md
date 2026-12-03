@@ -27,32 +27,32 @@ This task is not graded, but necessary to be able to complete the assignments me
 
 The goal of this task is to get familiar with the [RISC-V assembler/simulator](../../rv_resources/rv_programming.md) by simulating a sample program. We will simulate a system with memory-mapped input/output (MMIO).
 
-We assume that the LEDs on this system are mapped to address `0xFFFF0060`. This means that when we write to this memory address using `sw`, the least significant 16 bits of whatever data we write to this address is shown on the LEDs. For example, if we write `0xF0F0`, the first four LEDs from the left will be lit, then the next four will be unlit, the next four lit, and the last four unlit.
+We assume that the LEDs on this system are mapped to address `0xFFFF0060`. This means that when we write to this memory address using `sw`, the least significant 8 bits of whatever data we write to this address are shown on LED[7:0], the rightmost eight LEDs. The other LEDs are not controlled by the program: LED[8] shows the divided clock, and LED[15:9] show PC[8:2]. For example, if we write `0xF0F0`, only `0xF0` is shown: LED[7:4] will be lit and LED[3:0] will be unlit.
 
 Similarly, we assume that the DIP switches are mapped to address `0xFFFF0064`. This means that when we read data from this memory address using `lw`, the least significant 16 bits of data read will correspond to the state of the switches. For example, if the switches are alternating between on (up) and off (down), with the first switch from the left being on, the data read will be `0xAAAA`.
 
 ### Task instructions
 
-In this task, we will simulate the user providing some input to the switches, and observe the provided assembly program display said input on the LEDs. The first step, of course, is to download the [RISC-V assembly sample](../../code_templates/Asst_01/DIP_to_LED.asm) program. Then, we can open our sample file in RARS and start simulating.
+In this task, we will simulate the user providing some input to the switches, and observe the provided assembly program display said input on the LEDs. The first step, of course, is to download the [RISC-V assembly sample](../../code_templates/Asst_01/DIP_to_LED.asm) program. Then, we can open our sample file in [RVEduSim](https://r-panicker.github.io/RVEduSim/) with the **Open** (folder) button and start simulating. Opening the file also assembles it.
 
-Refer to [Lab 4 from CS2100DE](https://nus-cs2100de.github.io/labs/manuals/04/lab_04#getting-started-with-rars) for some help on how to open a RISC-V assembly file in RARS. The guide is written for a different sample program, but the steps to open, assemble and run the code are identical.
+See the [RISC-V Programming](../../rv_resources/rv_programming.md) page for how to use RVEduSim.
 
 !!! warning
-    Remember to set the memory configuration correctly - from "Settings" -> "Memory Configuration", choose "Default". Setting this correctly is **very important** - our simulation for this assignment depends on this memory configuration being selected, and our CPU design later will also assume this memory configuration.
+    Keep the default memory layout in "Settings" -> "Linker" (`.text` at 0x00400000, `.data` at 0x10010000). Setting this correctly is **very important** - our simulation for this assignment depends on this memory layout, and our CPU design later will also assume it.
 
-Once you have assembled and begun to run the RISC-V code line-by-line, before executing line 63, simulate changing the input on the switches by modifying the memory at the address mapped to the DIP switches (`0xFFFF0064`). Then, continue running the code, including lines 63 and 64, one line at a time, until the memory at the address for the LEDs (`0xFFFF0060`) changes to reflect the new data. 
+Once you have assembled and begun to step through the RISC-V code line-by-line, before executing `lw s4, (s2)` (line 47), simulate changing the input on the switches. Flip some switches on the simulated board in the Peripherals panel, or modify the memory at the address mapped to the DIP switches (`0xFFFF0064`) in the Memory panel's MMIO tab. Then, continue running the code, including lines 47 and 48, one line at a time, until the memory at the address for the LEDs (`0xFFFF0060`) changes to reflect the new data. 
 
-![Screenshot of addresses in RARS](rars_address_ss.png)
+![Screenshot of addresses in RVEduSim](rvedusim_address_ss.png)
 
 /// caption
 
-Screenshot of addresses in RARS
+Screenshot of addresses in RVEduSim
 
 ///
 
 For the assessment, you must be able to demonstrate everything you just did in front of your assessor. You must also understand every line of the sample assembly program, as you may be quizzed on what a particular line (or set of lines) does.
 
-Finally, dump the instruction and data memories. Click the "Dump Memory" button in RARS to do this. We need to dump the "text" (instruction) and "data" sections, using the "Hexadecimal Text" option, and finally choosing to "Dump to File...". Name these with .mem extension and keep them in a safe place to use in the next task.
+Finally, save the instruction and data memories. In RVEduSim's **Download** menu, choose `AA_IROM.mem` (the "text", i.e., instruction, section) and then `AA_DMEM.mem` (the "data" section). Keep them in a safe place to use in the next task.
 
 #### Optional but Recommended
 
@@ -86,7 +86,7 @@ A block diagram of the system we want to implement
 
 ///
 
-`IROM` (`INSTR_MEM` in the figure above) and `DMEM` (`DATA_CONST_MEM` in the figure above) are ROMs with 128 words each. We will use RARS to dump our assembly program into these ROMs, so `IROM` will hold the instructions of the assembly program (in machine code, of course), while `DMEM` will hold the constants and initialised variables we declare in the program. In later assignments, the `DMEM` hardware we implement will be writeable, but for now, we assume that it is not, and hence a 'ROM'. The ROMs are both combinational logic and do not need clocking. Both ROMs are only word-addressable, not byte-addressable.
+`IROM` (`INSTR_MEM` in the figure above) and `DMEM` (`DATA_CONST_MEM` in the figure above) are ROMs with 128 words each. We will use RVEduSim to dump our assembly program into these ROMs, so `IROM` will hold the instructions of the assembly program (in machine code, of course), while `DMEM` will hold the constants and initialised variables we declare in the program. In later assignments, the `DMEM` hardware we implement will be writeable, but for now, we assume that it is not, and hence a 'ROM'. The ROMs are both combinational logic and do not need clocking. Both ROMs are only word-addressable, not byte-addressable.
 
 The `Clock_Enable` block generates an `enable` signal, to be used in tandem with the system clock `clk`. A module using this clock enable should, at every edge of `clk`, check if `enable` is high, and only be enabled if it is.
 
@@ -275,13 +275,13 @@ Arrive at the lab at least 30 minutes before your assigned time slot. If you are
 
 The time will be split as follows:
 
-* 2 minutes to demonstrate Task 1, using RARS. You should show that you are able to follow the instructions in Task 1.
+* 2 minutes to demonstrate Task 1, using RVEduSim. You should show that you are able to follow the instructions in Task 1.
 * 2 minutes to demonstrate Task 2, on the FPGA board. You should show that the design specified for Task 2 is implemented correctly with all features functional.
 * 3 minutes for two questions from the GA assessing you.
 
 The time is extremely tight - with so many of you, we do have to be quick :3. If you are not there when we are ready to assess you, we will skip past you and start assessing others. You will be bumped to the bottom of the queue, and we will not assess you until everyone else is done. (On the flip side, if you are nice and early, and someone misses their turn - good news, you might get to go home early :D)
 
-Note that you will **not** have extra time to open programs, load projects, etc.. Make sure you have opened RARS and Vivado, and have the bitstream ready to upload to your board. Any extra time you take to do these tasks will eat into the time for the demonstration. We will not exceed your allotted time for demonstration.
+Note that you will **not** have extra time to open programs, load projects, etc.. Make sure you have opened RVEduSim and Vivado, and have the bitstream ready to upload to your board. Any extra time you take to do these tasks will eat into the time for the demonstration. We will not exceed your allotted time for demonstration.
 
 ### Penalties for late submission
 
