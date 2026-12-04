@@ -78,6 +78,7 @@ admonition = {}
 footnotes = {}
 pymdownx.details = {}
 pymdownx.blocks.caption = {}
+pymdownx.caret = {}
 attr_list = {}
 md_in_html = {}
 pymdownx.superfences = {}

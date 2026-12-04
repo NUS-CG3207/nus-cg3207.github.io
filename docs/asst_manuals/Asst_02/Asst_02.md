@@ -185,7 +185,7 @@ Byte (`sb`) and half-word (`sh`) writes are supported for data memory and periph
 !!! tip
     Byte and half-word read don't require any Wrapper support - you can simply read the whole byte, extract the byte/half-word, and extend as necessary.
 
-The provided assembly language programs are neither meant to be comprehensive programs that test everything. Do not use the programs under Optional_Stuff as your first program. Use the *DIP to LED (start here)* example in RVEduSim instead. Even this will need appropriate modifications to include instructions such as **DP reg type**, **bne**, shifts, etc. in a meaningful manner.
+The provided assembly language programs are neither meant to be comprehensive programs that test everything. Use the *DIP to LED (start here)* example in RVEduSim as a starting point; do not start with complex program. Even this will need appropriate modifications to include instructions such as **DP reg type**, **bne**, shifts, etc. in a meaningful manner.
 
 Use your own, well-crafted programs for a convincing demo (to demonstrate that all the required instructions and variants work). **One single program demonstrating all the features is desirable**. Conversely, make sure that your program only uses the features that you have already implemented; notably, we cannot use any multiplication operations, byte/half-word load and store, etc. If you were unable to implement some required instructions, make sure your assembly program doesn't use those; otherwise, the demo will be quite disappointing.
 
