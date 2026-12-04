@@ -2,7 +2,7 @@
 
 ## RVEduSim Assembler and Simulator
 
-Use [RVEduSim](https://r-panicker.github.io/RVEduSim/), which runs in the browser with nothing to install. A [desktop app](https://github.com/r-panicker/RVEduSim/releases/latest) for Windows, macOS and Linux is also available; it simulates Verilog much faster, which helps later when you run your own processor in RVEduSim's HDL mode. The [user guide](https://github.com/r-panicker/RVEduSim/blob/main/riscv_simulator.md) describes all of its features.
+Use [RVEduSim](https://nus-cg3207.github.io/RVEduSim/), which runs in the browser with nothing to install. A [desktop app](https://github.com/NUS-CG3207/RVEduSim/releases/latest) for Windows, macOS and Linux is also available; it simulates Verilog much faster, which helps later when you run your own processor in RVEduSim's HDL mode. The [user guide](https://github.com/NUS-CG3207/RVEduSim/blob/main/riscv_simulator.md) describes all of its features.
 
 You can use RISC-V assembly sample built into RVEduSim to get started. Download it, and open it with the **Open** (folder) button. The same program is also in the example menu as *DIP to LED (start here)*. Note : RVEduSim initialises all registers to 0. In the register file provided in the templates, only register zero (x0) is guaranteed to be 0, and others are uninitialized. You need to write a value to all registers other than x0 before you read them.
 
@@ -10,7 +10,7 @@ You can use RISC-V assembly sample built into RVEduSim to get started. Download 
 
 ![RVEduSim Linker settings](rvedusim_linker.png)
 
-Write/modify the code as necessary. The editor's autocomplete and hover show the syntax of each instruction and directive; the full list is under [Supported instructions](https://github.com/r-panicker/RVEduSim/blob/main/riscv_simulator_specs.md#102-supported-instructions).
+Write/modify the code as necessary. The editor's autocomplete and hover show the syntax of each instruction and directive; the full list is under [Supported instructions](https://github.com/NUS-CG3207/RVEduSim/blob/main/riscv_simulator_specs.md#102-supported-instructions).
 
 **Assemble** (`Ctrl+Enter`). Opening a file assembles it automatically.
 

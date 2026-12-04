@@ -9,7 +9,7 @@
 #--	rajesh.panicker <at> u.nus.edu briefly mentioning its use would be appreciated.
 #----------------------------------------------------------------------------------
 
-# This sample program for RISC-V simulation using RVEduSim (https://r-panicker.github.io/RVEduSim/)
+# This sample program for RISC-V simulation using RVEduSim (https://nus-cg3207.github.io/RVEduSim/)
 
 .eqv MMIO_BASE 0xFFFF0000
 # Memory-mapped peripheral register offsets

@@ -29,4 +29,4 @@ The FPGA board comes with a USB type A to USB micro-B cable. You will need a USB
 
 The software you will use to program your FPGA board is [Vivado](https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html). Installation instructions can be found [here](vivado_install_guide.md). Please install Vivado before coming for your first lab in Week 4.
 
-To explore RISC-V assembly, we will use the [RVEduSim RISC-V simulator](https://r-panicker.github.io/RVEduSim/). It runs in the browser with nothing to install. A [desktop app](https://github.com/r-panicker/RVEduSim/releases/latest) for Windows, macOS and Linux is also available, with faster Verilog simulation.
+To explore RISC-V assembly, we will use the [RVEduSim RISC-V simulator](https://nus-cg3207.github.io/RVEduSim/). It runs in the browser with nothing to install. A [desktop app](https://github.com/NUS-CG3207/RVEduSim/releases/latest) for Windows, macOS and Linux is also available, with faster Verilog simulation.

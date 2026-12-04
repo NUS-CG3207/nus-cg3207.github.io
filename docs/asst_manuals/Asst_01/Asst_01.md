@@ -33,7 +33,7 @@ Similarly, we assume that the DIP switches are mapped to address `0xFFFF0064`. T
 
 ### Task instructions
 
-In this task, we will simulate the user providing some input to the switches, and observe the provided assembly program display said input on the LEDs. The first step, of course, is to download the [RISC-V assembly sample](../../code_templates/Asst_01/DIP_to_LED.asm) program. Then, we can open our sample file in [RVEduSim](https://r-panicker.github.io/RVEduSim/) with the **Open** (folder) button and start simulating. Opening the file also assembles it.
+In this task, we will simulate the user providing some input to the switches, and observe the provided assembly program display said input on the LEDs. The first step, of course, is to download the [RISC-V assembly sample](../../code_templates/Asst_01/DIP_to_LED.asm) program. Then, we can open our sample file in [RVEduSim](https://nus-cg3207.github.io/RVEduSim/) with the **Open** (folder) button and start simulating. Opening the file also assembles it.
 
 See the [RISC-V Programming](../../rv_resources/rv_programming.md) page for how to use RVEduSim.
 
@@ -59,9 +59,9 @@ Finally, save the instruction and data memories. In RVEduSim's **Download** menu
 Simulate a 'Hello World' Program.
 There are 2 versions provided -
 
-* [HelloWorld](https://github.com/r-panicker/RVEduSim/blob/main/examples/asm/HelloWorld.asm) that doesn't use subroutines and can be done using instructions implemented in Assignment 2,<br>
+* [HelloWorld](https://github.com/NUS-CG3207/RVEduSim/blob/main/examples/asm/HelloWorld.asm) that doesn't use subroutines and can be done using instructions implemented in Assignment 2,<br>
 and
-* [HelloWorld_jal_jalr](https://github.com/r-panicker/RVEduSim/blob/main/examples/asm/HelloWorld_jal_jalr.asm) that uses subroutines and requires full `jal` and `jalr` support.
+* [HelloWorld_jal_jalr](https://github.com/NUS-CG3207/RVEduSim/blob/main/examples/asm/HelloWorld_jal_jalr.asm) that uses subroutines and requires full `jal` and `jalr` support.
 
 Since we are using a simulator now and isn't worried about processor capabilities, you can simulate either or both.
 Read the UART peripheral details to understand the 4 registers involved.
