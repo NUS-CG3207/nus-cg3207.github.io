@@ -33,14 +33,14 @@ Similarly, we assume that the DIP switches are mapped to address `0xFFFF0064`. T
 
 ### Task instructions
 
-In this task, we will simulate the user providing some input to the switches, and observe the provided assembly program display said input on the LEDs. The first step, of course, is to download the [RISC-V assembly sample](../../code_templates/Asst_01/DIP_to_LED.asm) program. Then, we can open our sample file in [RVEduSim](https://nus-cg3207.github.io/RVEduSim/) with the **Open** (folder) button and start simulating. Opening the file also assembles it.
+In this task, we will simulate the user providing some input to the switches, and observe the provided assembly program display said input on the LEDs. Open [RVEduSim](https://nus-cg3207.github.io/RVEduSim/). The sample program we need, *DIP to LED (start here)*, is the one selected in the example menu on its toolbar when it opens. Selecting an example also assembles it, so we can start simulating straight away.
 
 See the [RISC-V Programming](../../rv_resources/rv_programming.md) page for how to use RVEduSim.
 
 !!! warning
     Keep the default memory layout in "Settings" -> "Linker" (`.text` at 0x00400000, `.data` at 0x10010000). Setting this correctly is **very important** - our simulation for this assignment depends on this memory layout, and our CPU design later will also assume it.
 
-Once you have assembled and begun to step through the RISC-V code line-by-line, before executing `lw s4, (s2)` (line 47), simulate changing the input on the switches. Flip some switches on the simulated board in the Peripherals panel, or modify the memory at the address mapped to the DIP switches (`0xFFFF0064`) in the Memory panel's MMIO tab. Then, continue running the code, including lines 47 and 48, one line at a time, until the memory at the address for the LEDs (`0xFFFF0060`) changes to reflect the new data. 
+Once you have assembled and begun to step through the RISC-V code line-by-line, before executing `lw s4, (s2)` (the line commented `# reading DIPS`), simulate changing the input on the switches. Flip some switches on the simulated board in the Peripherals panel, or modify the memory at the address mapped to the DIP switches (`0xFFFF0064`) in the Memory panel's MMIO tab. Then, continue running the code, including that `lw` and the `sw s4, (s1)` after it, one line at a time, until the memory at the address for the LEDs (`0xFFFF0060`) changes to reflect the new data. 
 
 ![Screenshot of addresses in RVEduSim](rvedusim_address_ss.png)
 
@@ -57,18 +57,18 @@ Finally, save the instruction and data memories. In RVEduSim's **Download** menu
 #### Optional but Recommended
 
 Simulate a 'Hello World' Program.
-There are 2 versions provided -
+There are 2 versions in RVEduSim's example menu -
 
-* [HelloWorld](https://github.com/NUS-CG3207/RVEduSim/blob/main/examples/asm/HelloWorld.asm) that doesn't use subroutines and can be done using instructions implemented in Assignment 2,<br>
+* *Hello World*, which doesn't use subroutines and can be done using instructions implemented in Assignment 2,<br>
 and
-* [HelloWorld_jal_jalr](https://github.com/NUS-CG3207/RVEduSim/blob/main/examples/asm/HelloWorld_jal_jalr.asm) that uses subroutines and requires full `jal` and `jalr` support.
+* *Hello Subroutine*, which uses subroutines and requires full `jal` and `jalr` support.
 
 Since we are using a simulator now and isn't worried about processor capabilities, you can simulate either or both.
 Read the UART peripheral details to understand the 4 registers involved.
-To simulate it, you need to go to Tools>Keyboard and Display MMIO simulator, and the 'Connect to Program'. The following screenshot will be handy.
+To simulate it, open the Peripherals panel and expand the **UART Serial Console**. Run the program, type `A\r` (`A` followed by a carriage return) in the console's input box and press **Send**; the program replies with a welcome message. The following screenshot will be handy.
 
-![Hello World](HelloWorld.png)
-Note that if you are single-stepping, you need to give the keyboard inputs at the appropriate time - after the previous keypress has been ready by the program - there is no buffer to store characters if you send them at a rate faster than the program can consume it.
+![Hello World in RVEduSim](rvedusim_helloworld.png)
+Note that there is no buffer to store characters if you send them at a rate faster than the program can consume them. This matters especially if you are single-stepping: give the inputs at the appropriate time, after the previous character has been read by the program, or set **Arrival** to *Forgiving*, which holds each character until the program has read the previous one.
 
 ## Task 2: Basic HDL simulation and implementation [5 points]
 

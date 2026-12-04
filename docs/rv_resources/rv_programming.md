@@ -4,7 +4,7 @@
 
 Use [RVEduSim](https://nus-cg3207.github.io/RVEduSim/), which runs in the browser with nothing to install. A [desktop app](https://github.com/NUS-CG3207/RVEduSim/releases/latest) for Windows, macOS and Linux is also available; it simulates Verilog much faster, which helps later when you run your own processor in RVEduSim's HDL mode. The [user guide](https://github.com/NUS-CG3207/RVEduSim/blob/main/riscv_simulator.md) describes all of its features.
 
-You can use RISC-V assembly sample built into RVEduSim to get started. Download it, and open it with the **Open** (folder) button. The same program is also in the example menu as *DIP to LED (start here)*. Note : RVEduSim initialises all registers to 0. In the register file provided in the templates, only register zero (x0) is guaranteed to be 0, and others are uninitialized. You need to write a value to all registers other than x0 before you read them.
+Use the example programs in RVEduSim to get started. *DIP to LED (start here)* is selected when RVEduSim opens, and the example menu on the toolbar has the others, in assembly and C. Your own files can be opened with the **Open** (folder) button. Note : RVEduSim initialises all registers to 0. In the register file provided in the templates, only register zero (x0) is guaranteed to be 0, and others are uninitialized. You need to write a value to all registers other than x0 before you read them.
 
 **Settings > Linker** sets the memory layout. The defaults, shown below, are the ones our hardware uses: `.text` at 0x00400000, `.data` at 0x10010000, and MMIO at 0xFFFF0000. Leave them as they are. Other layouts, such as `.text` at 0, are possible but need appropriate changes in your Wrapper, ProgramCounter, and C program.
 
