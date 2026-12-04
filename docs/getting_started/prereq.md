@@ -11,7 +11,7 @@ If you are coming from CS2100DE - first of all, welcome back! Remembering most o
 !!! danger "Preparation is the key to success"
     The labs for this course constitute a large percentage of your final grade (40%!), and not knowing how to design for an FPGA will make your life unnecessarily difficult.
 
-    If you haven't taken, or don't remember very well, the content from either CS2100DE or EE2026 - we highly, *highly*, **highly** recommend (did I mention we highly recommend?) working through the [manuals for labs 1 through 4 from CS2100DE](https://nus-cs2100de.github.io/labs). We recommend working through these in the first 3 weeks of the semester, before starting the CG3207 labs.
+    If you haven't taken, or don't remember very well, the content from either CS2100DE or EE2026 - we highly, *highly*, **highly** recommend (did I mention we highly recommend?) working through the [manuals for labs 1 through 4 from CS2100DE](https://nus-cs2100de.github.io/). We recommend working through these in the first 3 weeks of the semester, before starting the CG3207 labs.
 
     If you are an official student for the course, [drop the teaching team an email](mailto:neil@nus.edu.sg), and we will do our best to let you borrow a Nexys 4 FPGA board early, so you can work through the aforementioned labs.
 

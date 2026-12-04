@@ -15,7 +15,7 @@ It is **imperative** to put in effort and try your best for this assignment. It 
 
 To comfortably complete Assignment 1 (and 2 and 3 and 4, for that matter), solid familiarity with the FPGA design toolchain is required. Having taken, and understood (at least most of) EE2026 or CS2100DE is sufficient for this level of familiarity.
 
-If you are not confident of your Vivado-wrangling and FPGA-whispering capabilities, you should go to [the CS2100DE website](https://nus-cs2100de.github.io/labs) and attempt Lab 1 through Lab 4.
+If you are not confident of your Vivado-wrangling and FPGA-whispering capabilities, you should go to [the CS2100DE website](https://nus-cs2100de.github.io/) and attempt Lab 1 through Lab 4.
 
 If you have already read through, and followed the instructions in [Lab Prerequisites](../../getting_started/prereq.md), as you should have done, then congratulations - you are ready for the tasks ahead! If not, now is the time to do so.
 
@@ -221,7 +221,7 @@ Here is some example code that may help better illustrate how a clock enable sho
 
 Simulation is required for this assignment, but nothing too complicated - a simple simulation of the `Top_Nexys` module will suffice. The simulation should cover all possible input cases. Needless to say, the simulation should be show the correct result!
 
-For more info on simulation controls, see the [CS2100DE section on simulation](https://nus-cs2100de.github.io/labs/manuals/01/lab_01.html#simulation-in-vivado). These are extremely handy once you figure out how to use them. Similar in spirit to using a software debugger, but with notable differences given HDLs have very different semantics.
+For more info on simulation controls, see the [CS2100DE section on simulation](https://nus-cs2100de.github.io/manuals/01/lab_01.html#simulation-in-vivado). These are extremely handy once you figure out how to use them. Similar in spirit to using a software debugger, but with notable differences given HDLs have very different semantics.
 
 For simulation, checking the raw 32-bit `data[31:0]` to the Seven_Seg module will suffice, as making sense of anodes and cathodes, especially given the time-division multiplexing used, is hard. It can be checked by dragging it into the waveform window; there is no need to make it as a port of the top level module just for simulation purposes. To see data, go to scope window > testbench_name > uut, and then drag `data` signal from object window to the waveform window (scope and object windows are to the immediate left of the waveform window). Need to rerun (no need to relaunch) the simulation to see the `data` waveform. Save the waveform configuration file (Ctrl+S) and add it to the project (it will ask whether you wish to add to project when you save), and it'll be available when you stimulate in the future.
 
