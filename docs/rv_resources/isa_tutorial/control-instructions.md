@@ -11,7 +11,7 @@
 | `bltu` | Branch < (U)      | B   | `1100011` | `0x6`  | `if(rs1 < rs2) PC += imm`      | `op rs1, rs2, LABEL`*  |
 | `bgeu` | Branch ≥ (U)      | B   | `1100011` | `0x7`  | `if(rs1 >= rs2) PC += imm`     | `op rs1, rs2, LABEL`*  |
 | `jal`  | Jump And Link     | J   | `1101111` |        | `rd = PC+4; PC += imm`         | `jal rd, LABEL`*       |
-| `jalr` | Jump And Link Reg | I   | `1100111` | `0x0`  | `rd = PC+4; PC = rs1 + imm`    | `jalr rd, imm(rs1)`    |
+| `jalr` | Jump And Link Reg | I   | `1100111` | `0x0`  | `rd = PC+4; PC = (rs1 + imm) & ~1`    | `jalr rd, imm(rs1)`    |
 
 \* Specify the BTA as a LABEL and the assembler will encode the immediate.
 
